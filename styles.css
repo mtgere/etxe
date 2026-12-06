@@ -170,6 +170,8 @@ ul,ol{padding:0;list-style:none}
 .faq summary::after{content:"+";font-family:var(--mono);color:var(--acc)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin-top:12px}
+.mapa-fig{margin-top:20px}
+.mapa-fig svg{display:block;width:100%;max-width:640px;height:auto;border:1px solid var(--line);border-radius:4px}
 
 /* Contacto */
 .cta{padding-block:var(--sec) 72px}
