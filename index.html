@@ -319,5 +319,11 @@ new IntersectionObserver(function(e){atCta=e[0].isIntersecting;upd();},{threshol
 function upd(){var d=document.documentElement,max=d.scrollHeight-d.clientHeight;bar.style.transform='scaleX('+(max>0?d.scrollTop/max:0)+')';t=false;}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
 </script>
+<script>
+/* Menú: fondo opaco y sombra al empezar a bajar */
+(function(){var nav=document.querySelector('.nav');if(!nav)return;var t=false;
+function upd(){nav.classList.toggle('is-scrolled',scrollY>8);t=false;}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
+</script>
 </body>
 </html>
