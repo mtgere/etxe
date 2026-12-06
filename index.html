@@ -35,6 +35,7 @@
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="nav">
+  <div class="progress" aria-hidden="true"><span></span></div>
   <div class="wrap nav__in">
     <a class="brand" href="#" aria-label="Etxe, inicio">
       <svg class="seal" width="40" height="40"><use href="#sello-s"/></svg>
@@ -311,6 +312,12 @@ var hero=document.getElementById('portada'),cta=document.getElementById('contact
 function upd(){bar.classList.toggle('is-on',pastHero&&!atCta);}
 new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;upd();}).observe(hero);
 new IntersectionObserver(function(e){atCta=e[0].isIntersecting;upd();},{threshold:.15}).observe(cta);})();
+</script>
+<script>
+/* Progreso de lectura en el menú: usa animation-timeline donde existe; si no, scroll con requestAnimationFrame. */
+(function(){if(CSS.supports&&CSS.supports('animation-timeline: scroll()'))return;var bar=document.querySelector('.progress span');if(!bar)return;var t=false;
+function upd(){var d=document.documentElement,max=d.scrollHeight-d.clientHeight;bar.style.transform='scaleX('+(max>0?d.scrollTop/max:0)+')';t=false;}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
 </script>
 </body>
 </html>

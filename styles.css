@@ -60,6 +60,14 @@ ul,ol{padding:0;list-style:none}
 .nav__links a{text-decoration:none}
 .nav__links a:hover{color:var(--acc)}
 
+/* Progreso de lectura */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
+@supports (animation-timeline: scroll()){
+  .progress span{animation:etxe-progress linear both;animation-timeline:scroll(root block)}
+  @keyframes etxe-progress{to{transform:scaleX(1)}}
+}
+
 /* Portada */
 .hero{display:grid;grid-template-columns:1fr 460px;gap:96px;align-items:end;padding-block:96px var(--sec)}
 .hero__txt{display:grid;gap:32px}
