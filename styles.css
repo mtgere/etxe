@@ -74,6 +74,7 @@ ul,ol{padding:0;list-style:none}
 .hero__txt{display:grid;gap:32px}
 .hero__doc{display:grid;gap:14px}
 .hero__doc img{width:100%;height:auto}
+.hero__doc .photo{border-radius:0}
 .hero__doc figcaption a{color:inherit;text-underline-offset:2px}
 
 /* Franja Por qué Etxe */
@@ -101,13 +102,13 @@ ul,ol{padding:0;list-style:none}
 .steps>li{border-top:1px solid var(--ink);padding-top:28px;display:grid;gap:14px;align-content:start}
 .step__n{font:300 56px/1 var(--serif);color:var(--acc)}
 
-/* Tratamiento B «luz común» para fotografías (los documentos no se filtran) */
+/* Tratamiento B «luz común»: mismo filtro, grano y zoom en todas las imágenes; al pasar el mouse vuelve el color */
 .photo{position:relative;overflow:hidden;border-radius:4px;background:var(--ink)}
-.photo img{display:block;filter:saturate(.62) sepia(.14) contrast(.9) brightness(1.03);transition:filter .45s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.photo img{display:block;filter:saturate(.62) sepia(.22) contrast(.9) brightness(1.03);transition:filter .45s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .photo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;transition:opacity .45s ease;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (hover:hover){.photo:hover img,.case:hover .photo img,.case:focus-within .photo img{transform:scale(1.04)}
-.case:hover .photo img,.case:focus-within .photo img{filter:none}.case:hover .photo::after,.case:focus-within .photo::after{opacity:0}}
+.photo:hover img,.case:hover .photo img,.case:focus-within .photo img{filter:none}.photo:hover::after,.case:hover .photo::after,.case:focus-within .photo::after{opacity:0}}
 .case__fig{display:grid;gap:10px}
 @media (min-width:721px){.case__fig figcaption{min-height:2.9em}}
 .case__fig figcaption a{color:inherit;text-underline-offset:2px}
