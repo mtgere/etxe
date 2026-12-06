@@ -16,12 +16,14 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+section[id],main [id]{scroll-margin-top:100px}
 body{margin:0;font-optical-sizing:auto;background:var(--paper);color:var(--ink);font:400 clamp(17px,1.4vw,20px)/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:10}
 .skip:focus{left:8px}
 
@@ -62,7 +64,8 @@ ul,ol{padding:0;list-style:none}
 .hero{display:grid;grid-template-columns:1fr 460px;gap:96px;align-items:end;padding-block:96px var(--sec)}
 .hero__txt{display:grid;gap:32px}
 .hero__doc{display:grid;gap:14px}
-.hero__doc img{width:100%;aspect-ratio:460/580;object-fit:cover;object-position:top}
+.hero__doc img{width:100%;height:auto}
+.hero__doc figcaption a{color:inherit;text-underline-offset:2px}
 
 /* Franja Por qué Etxe */
 .dark{background:var(--ink);color:var(--on-dark)}
@@ -90,7 +93,9 @@ ul,ol{padding:0;list-style:none}
 .step__n{font:300 56px/1 var(--serif);color:var(--acc)}
 
 /* Casos */
-.case{display:grid;gap:20px;align-content:start}
+.case{display:flex;flex-direction:column;gap:20px}
+.case .chips{margin-top:auto}
+.case .link{align-self:flex-start}
 .case img{width:100%;aspect-ratio:10/7;object-fit:cover;border-radius:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:400 14px/1.45 var(--mono)}
@@ -120,6 +125,7 @@ ul,ol{padding:0;list-style:none}
 
 /* Sobre mí */
 .about{grid-template-columns:480px 1fr;gap:96px;align-items:center}
+.about__photo{display:grid;gap:12px}
 .about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 .about>div{display:grid;gap:24px}
 .spaced{margin-top:16px}
@@ -131,7 +137,7 @@ ul,ol{padding:0;list-style:none}
 .faq{grid-template-columns:400px 1fr;gap:96px;align-items:start}
 .faq header{display:grid;gap:20px;position:sticky;top:120px}
 .faq details{border-top:1px solid var(--line);padding-block:28px}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}
+.faq summary{font-size:clamp(22px,2vw,28px);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-family:var(--mono);color:var(--acc)}
 .faq details[open] summary::after{content:"–"}
