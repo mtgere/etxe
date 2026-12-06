@@ -55,7 +55,7 @@
 <main id="contenido">
 
   <!-- Portada -->
-  <section class="hero wrap">
+  <section class="hero wrap" id="portada">
     <div class="hero__txt">
       <p class="label">Historias de familia hechas sitio</p>
       <h1 class="d-l">Toda historia tiene un lugar de origen.</h1>
@@ -300,8 +300,16 @@
   </section>
 </main>
 
-<div class="sticky-wa" aria-hidden="false">
+<div class="sticky-wa" id="sticky-wa">
   <a class="btn btn--ink" href="https://wa.me/5491122695840?text=Hola%2C%20quiero%20contar%20la%20historia%20de%20mi%20familia." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
 </div>
+<script>
+/* Barra de WhatsApp en móvil: aparece al pasar la portada y se oculta en Contacto, donde ya están los botones. */
+(function(){var bar=document.getElementById('sticky-wa');if(!bar||!('IntersectionObserver' in window)){bar&&bar.classList.add('is-on');return;}
+var hero=document.getElementById('portada'),cta=document.getElementById('contacto'),pastHero=false,atCta=false;
+function upd(){bar.classList.toggle('is-on',pastHero&&!atCta);}
+new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;upd();}).observe(hero);
+new IntersectionObserver(function(e){atCta=e[0].isIntersecting;upd();},{threshold:.15}).observe(cta);})();
+</script>
 </body>
 </html>
