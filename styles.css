@@ -70,11 +70,15 @@ ul,ol{padding:0;list-style:none}
 }
 
 /* Portada */
-.hero{display:grid;grid-template-columns:1fr 460px;gap:96px;align-items:end;padding-block:96px var(--sec)}
+.hero{display:grid;grid-template-columns:1fr 400px;gap:96px;align-items:center;padding-block:72px 96px}
 .hero__txt{display:grid;gap:32px}
-.hero__doc{display:grid;gap:14px}
+.hero__doc{display:grid;gap:22px;justify-items:center}
+.doc{position:relative;width:360px;max-width:100%;transform:rotate(-2deg);box-shadow:0 10px 28px rgba(22,21,19,.18)}
+.doc .hand{position:absolute;right:-28px;bottom:78px;margin:0;transform:rotate(-7deg);transform-origin:right;text-shadow:0 1px 0 rgba(240,238,233,.6)}
+.hero__doc figcaption{max-width:360px}
 .hero__doc img{width:100%;height:auto}
 .hero__doc .photo{border-radius:0}
+.hero__doc .photo img{transition:none}
 .hero__doc figcaption a{color:inherit;text-underline-offset:2px}
 
 /* Franja Por qué Etxe */
@@ -107,9 +111,8 @@ ul,ol{padding:0;list-style:none}
 .photo img{display:block;filter:saturate(.62) sepia(.22) contrast(.9) brightness(1.03);transition:filter .45s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .photo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;transition:opacity .45s ease;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (hover:hover){.photo:hover img,.case:hover .photo img,.case:focus-within .photo img{transform:scale(1.06)}
-.hero__doc .photo:hover img{transform:none}
-.photo:hover img,.case:hover .photo img,.case:focus-within .photo img{filter:none}.photo:hover::after,.case:hover .photo::after,.case:focus-within .photo::after{opacity:0}}
+@media (hover:hover){.photo:not(.photo--static):hover img,.case:hover .photo img,.case:focus-within .photo img{transform:scale(1.06)}
+.photo:not(.photo--static):hover img,.case:hover .photo img,.case:focus-within .photo img{filter:none}.photo:not(.photo--static):hover::after,.case:hover .photo::after,.case:focus-within .photo::after{opacity:0}}
 .case__fig{display:grid;gap:10px}
 @media (min-width:721px){.case__fig figcaption{min-height:2.9em}}
 .case__fig figcaption a{color:inherit;text-underline-offset:2px}
@@ -201,6 +204,9 @@ ul,ol{padding:0;list-style:none}
   .seal--cta{width:120px;height:120px;justify-self:center}
   .foot{flex-direction:column}
   .hand{font-size:32px}
+  .doc{width:84%}
+  .doc .hand{right:-18px;font-size:28px}
+  .hero{overflow-x:clip}
   .sticky-wa{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(0,0,0,.12);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
   .sticky-wa.is-on{transform:none;visibility:visible;transition:transform .25s ease}
   .sticky-wa .btn{width:100%}
