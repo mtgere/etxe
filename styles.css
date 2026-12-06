@@ -1,0 +1,180 @@
+/* Etxe · Historias de familia — tokens del archivo de Figma «Origen — Historias de familia 2027» */
+@font-face{font-family:"Fraunces";font-weight:100 900;font-style:normal;font-display:swap;src:url(fonts/fraunces-latin-variable-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Fraunces";font-weight:100 900;font-style:italic;font-display:swap;src:url(fonts/fraunces-latin-variable-italic.woff2) format("woff2-variations")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:400;font-display:swap;src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:500;font-display:swap;src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Caveat";font-weight:400;font-display:swap;src:url(fonts/caveat-latin-400-normal.woff2) format("woff2")}
+
+:root{
+  --paper:#F0EEE9; --paper-2:#E4E0D8; --ink:#161513; --ink-2:#24221F;
+  --muted:#6B665E; --muted-strong:#58534C; --line:#D3CEC4; --acc:#B83A1E;
+  --on-dark:#F0EEE9; --on-dark-muted:#A39D93;
+  --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+  --pad:clamp(24px,8.3vw,120px); --sec:clamp(72px,8.3vw,120px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-optical-sizing:auto;background:var(--paper);color:var(--ink);font:400 clamp(17px,1.4vw,20px)/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:10}
+.skip:focus{left:8px}
+
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+
+/* Tipografía (estilos de texto de Figma) */
+.d-l{font:300 clamp(44px,8.3vw,120px)/.96 var(--serif);letter-spacing:-.025em}
+.d-m{font:300 clamp(30px,4.7vw,68px)/1.02 var(--serif);letter-spacing:-.015em}
+.it{font-style:italic}
+.t-s{font:400 clamp(24px,2.6vw,38px)/1.12 var(--serif);letter-spacing:-.005em}
+.body-l{font-size:clamp(19px,1.95vw,28px);line-height:1.4;letter-spacing:-.005em}
+.label{font:500 14px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.meta{font:400 14px/1.45 var(--mono)}
+.hand{font:400 38px/1.05 "Caveat",cursive;color:var(--acc);transform:rotate(-4deg);transform-origin:left}
+.acc{color:var(--acc)} .muted{color:var(--muted)} .muted-strong{color:var(--muted-strong)}
+.on-dark-muted{color:var(--on-dark-muted)} .on-dark-soft{color:var(--on-dark);opacity:.8}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 28px;border-radius:999px;font:500 14px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn--ink{background:var(--ink);color:var(--paper)}
+.btn--paper{background:var(--paper);color:var(--ink)}
+.btn--line{border-color:var(--ink);color:var(--ink)}
+.btn--line-dark{border-color:var(--on-dark-muted);color:var(--on-dark);text-transform:none;letter-spacing:0}
+.btn--sm{padding:12px 20px}
+.actions{display:flex;flex-wrap:wrap;gap:16px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font:300 34px/1 var(--serif)}
+.seal{display:block;flex:none}
+.nav__links{display:flex;gap:40px;font:400 14px/1.45 var(--mono)}
+.nav__links a{text-decoration:none}
+.nav__links a:hover{color:var(--acc)}
+
+/* Portada */
+.hero{display:grid;grid-template-columns:1fr 460px;gap:96px;align-items:end;padding-block:96px var(--sec)}
+.hero__txt{display:grid;gap:32px}
+.hero__doc{display:grid;gap:14px}
+.hero__doc img{width:100%;aspect-ratio:460/580;object-fit:cover;object-position:top}
+
+/* Franja Por qué Etxe */
+.dark{background:var(--ink);color:var(--on-dark)}
+.band__in{display:grid;grid-template-columns:180px 1fr;gap:72px;align-items:center;padding-block:96px}
+.band__in>div{display:grid;gap:20px}
+.seal--band{width:180px;height:180px}
+
+/* Secciones */
+.sec{padding-block:var(--sec);display:grid;gap:64px}
+.alt{background:var(--paper-2)}
+.head{display:grid;gap:20px;max-width:1000px}
+.head .body-l{max-width:760px}
+.cols{display:grid;gap:48px}
+.cols--2{grid-template-columns:repeat(2,1fr)}
+.cols--3{grid-template-columns:repeat(3,1fr)}
+.cols--4{grid-template-columns:repeat(4,1fr);gap:32px}
+.wide-gap{gap:96px}
+.ruled>li{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:14px}
+.list{display:grid;gap:0;margin-top:28px}
+.list>li{padding-block:20px 0;gap:8px}
+.list>li+li{margin-top:20px}
+.cols>div{display:grid;gap:28px;align-content:start}
+.cols>div>.list{margin-top:0}
+.steps>li{border-top:1px solid var(--ink);padding-top:28px;display:grid;gap:14px;align-content:start}
+.step__n{font:300 56px/1 var(--serif);color:var(--acc)}
+
+/* Casos */
+.case{display:grid;gap:20px;align-content:start}
+.case img{width:100%;aspect-ratio:10/7;object-fit:cover;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:400 14px/1.45 var(--mono)}
+.link{font:500 14px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;justify-self:start;padding-bottom:2px}
+.link:hover{color:var(--acc)}
+
+/* Nómina */
+.nomina{display:grid;gap:12px;justify-items:start}
+.nomina__docs{width:min(620px,100%);display:grid;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
+.nomina__a{transform:rotate(1.4deg)}
+.nomina__b{transform:rotate(-.7deg);margin-top:6px}
+
+/* Paquetes */
+.packs{gap:24px;align-items:stretch;padding-top:18px}
+.pack{position:relative;background:var(--paper-2);border-radius:4px;padding:48px 40px;display:flex;flex-direction:column;gap:20px}
+.pack__name{font:300 clamp(48px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pack__price{font:400 clamp(30px,2.6vw,38px)/1.12 var(--serif);margin-top:auto}
+.pack--featured{box-shadow:inset 0 0 0 2px var(--acc)}
+.badge{position:absolute;top:0;right:28px;transform:translateY(-50%);background:var(--acc);color:var(--on-dark);border-radius:999px;padding:8px 14px;font:500 14px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.pack-note{max-width:900px;margin-top:-24px}
+
+/* Alcance */
+.checks{display:grid;margin-top:20px}
+.checks li{display:grid;grid-template-columns:24px 1fr;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.checks li::before{content:"✓";color:var(--acc)}
+.checks--note li::before{content:"—";color:var(--muted-strong)}
+
+/* Sobre mí */
+.about{grid-template-columns:480px 1fr;gap:96px;align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.about>div{display:grid;gap:24px}
+.spaced{margin-top:16px}
+.communities>div{display:grid;grid-template-columns:220px 1fr;gap:24px;border-top:1px solid var(--line);padding-block:16px}
+.communities dd{color:var(--muted)}
+.communities a{text-decoration-color:var(--line)}
+
+/* Preguntas */
+.faq{grid-template-columns:400px 1fr;gap:96px;align-items:start}
+.faq header{display:grid;gap:20px;position:sticky;top:120px}
+.faq details{border-top:1px solid var(--line);padding-block:28px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--acc)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:12px}
+
+/* Contacto */
+.cta{padding-block:var(--sec) 72px}
+.cta__row{display:grid;grid-template-columns:1fr auto;gap:72px;align-items:center}
+.cta__row>div{display:grid;gap:28px}
+.seal--cta{width:260px;height:260px;transform:rotate(-8deg)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--ink-2);padding-top:28px;margin-top:56px}
+
+.sticky-wa{display:none}
+
+/* Tablet */
+@media (max-width:1100px){
+  .nav__links{display:none}
+  .hero,.about,.faq{grid-template-columns:1fr}
+  .hero__doc{max-width:460px}
+  .cols--4{grid-template-columns:repeat(2,1fr)}
+  .faq header{position:static}
+}
+/* Móvil (frame «Etxe — Landing (Mobile 390)») */
+@media (max-width:720px){
+  .hide-sm{display:none}
+  .hero{padding-top:48px;gap:40px}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+  .band__in{grid-template-columns:1fr;gap:24px;padding-block:64px}
+  .seal--band{width:96px;height:96px}
+  .sec{gap:40px}
+  .cols--2,.cols--3,.cols--4{grid-template-columns:1fr;gap:40px}
+  .wide-gap{gap:56px}
+  .packs .pack--featured{order:-1}
+  .pack{padding:32px 28px}
+  .pack-note{margin-top:0}
+  .communities>div{grid-template-columns:1fr;gap:4px}
+  .cta__row{grid-template-columns:1fr}
+  .seal--cta{width:120px;height:120px;justify-self:center}
+  .foot{flex-direction:column}
+  .hand{font-size:32px}
+  .sticky-wa{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(0,0,0,.12)}
+  .sticky-wa .btn{width:100%}
+  body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
