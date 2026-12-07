@@ -228,8 +228,15 @@ ul,ol{padding:0;list-style:none}
 /* Menú móvil y sección activa */
 .nav__end{display:flex;align-items:center;gap:8px}
 .nav__links a[aria-current]{color:var(--acc)}
-.menu-btn{display:none;min-height:44px;padding:12px 4px 12px 12px;background:none;border:0;color:var(--ink);font:500 14px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
-.menu-btn:hover{color:var(--acc)}
+.menu-btn{display:none;gap:10px;min-height:44px;padding:12px 0 12px 12px;background:none;border:0;color:var(--ink);font:500 14px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.menu-btn__l{min-width:6.6ch;text-align:left}
+.menu-btn__i{position:relative;width:18px;height:8px;flex:none}
+.menu-btn__i span{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .22s ease,top .22s ease}
+.menu-btn__i span:first-child{top:0}
+.menu-btn__i span:last-child{top:6.5px}
+.menu-btn[aria-expanded="true"] .menu-btn__i span:first-child{top:3.25px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-btn__i span:last-child{top:3.25px;transform:rotate(-45deg)}
+@media (hover:hover){.menu-btn:hover{color:var(--acc)}}
 .menu{position:fixed;left:0;right:0;top:var(--nav-h,81px);bottom:0;z-index:4;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;animation:menu-in .22s ease}
 .menu[hidden]{display:none}
 @keyframes menu-in{from{opacity:0;transform:translateY(-8px)}}
@@ -244,7 +251,7 @@ html.menu-open .sticky-wa{display:none}
 html.menu-open .nav{background:var(--paper);box-shadow:none;border-bottom-color:var(--line)}
 @media (max-width:1100px){.menu-btn{display:inline-flex;align-items:center}}
 @media (min-width:1101px){.menu{display:none!important}}
-@media (prefers-reduced-motion:reduce){.menu{animation:none}}
+@media (prefers-reduced-motion:reduce){.menu{animation:none}.menu-btn__i span{transition:none}}
 @media (max-width:720px){
   .nav__in{gap:12px}
   .nav__in>nav{display:none}
