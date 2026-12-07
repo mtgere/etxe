@@ -259,9 +259,11 @@ html.menu-open .nav{background:var(--paper);box-shadow:none;border-bottom-color:
 /* Caso Merkén & Paprika: retrato y nómina del Mercy */
 .comp{position:relative;aspect-ratio:10/7;background:var(--paper-2);overflow:hidden}
 .case .comp img{aspect-ratio:auto;object-fit:fill}
-.case .comp .comp__retrato{position:absolute;left:5%;top:6%;height:88%;width:auto;transform:rotate(-1.5deg);filter:drop-shadow(0 10px 14px rgba(22,21,19,.3))}
-.comp__docs{position:absolute;right:5%;top:50%;width:54%;display:grid;gap:14px;transform:translateY(-50%);filter:drop-shadow(0 8px 14px rgba(22,21,19,.22))}
+.case .comp .comp__retrato{position:absolute;left:3%;top:3%;height:94%;width:auto;transform:rotate(-1deg);filter:drop-shadow(0 10px 14px rgba(22,21,19,.3))}
+.comp__docs{position:absolute;right:3.5%;bottom:9%;width:53%;display:grid;gap:12px;filter:drop-shadow(0 10px 14px rgba(22,21,19,.32))}
 .case .comp__docs img{width:100%;height:auto}
-.comp__docs img:first-child{transform:rotate(1.2deg)}
-.comp__docs img:last-child{transform:rotate(-.8deg)}
-@media (max-width:720px){.comp__docs{width:62%;right:4%;gap:10px}}
+.case .comp__docs img:first-child{width:94%;justify-self:end;transform:rotate(2deg)}
+.comp__docs img:last-child{transform:rotate(-3deg)}
+.comp__note{position:absolute;right:9%;bottom:47%;display:flex;align-items:flex-end;gap:2px;font:400 30px/1 "Caveat",cursive;color:var(--acc);transform:rotate(-6deg)}
+.comp__note svg{width:46px;height:46px;transform:translateY(34px)}
+@media (max-width:720px){.comp__docs{width:58%;right:3%;bottom:8%}.comp__note{font-size:22px;bottom:46%;right:6%}.comp__note svg{width:32px;height:32px;transform:translateY(24px)}}
