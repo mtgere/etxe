@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mtgere.github.io/etxe/img/og-etxe.jpg">
 <link rel="preload" href="fonts/fraunces-latin-variable-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=16">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Etxe · Historias de familia","description":"Investigación genealógica, relato y sitios web de historia familiar y de empresas familiares.","founder":{"@type":"Person","name":"Manuel Torres Gere","url":"https://manueltorresgere.com"},"email":"hola@manueltorresgere.com","telephone":"+54 9 11 2269 5840","areaServed":["CL","AR"]}
 </script>
@@ -53,9 +53,28 @@
         <li><a href="#preguntas">Preguntas</a></li>
       </ul>
     </nav>
-    <a class="btn btn--ink btn--sm" href="https://wa.me/5491122695840?text=Hola%2C%20quiero%20contar%20la%20historia%20de%20mi%20familia." target="_blank" rel="noopener"><span class="hide-sm">Escríbenos por </span>WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a>
+    <div class="nav__end">
+      <a class="btn btn--ink btn--sm" href="https://wa.me/5491122695840?text=Hola%2C%20quiero%20contar%20la%20historia%20de%20mi%20familia." target="_blank" rel="noopener"><span class="hide-sm">Escríbenos por </span>WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__l">Menú</span></button>
+    </div>
   </div>
 </header>
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap menu__in" aria-label="Menú">
+      <ul class="menu__links">
+        <li><a href="#como">Cómo trabajamos</a></li>
+        <li><a href="#casos">Casos</a></li>
+        <li><a href="#paquetes">Paquetes</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#contacto">Conversemos</a></li>
+      </ul>
+      <div class="menu__foot">
+        <a class="btn btn--ink" href="https://wa.me/5491122695840?text=Hola%2C%20quiero%20contar%20la%20historia%20de%20mi%20familia." target="_blank" rel="noopener">Escríbenos por WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a>
+        <p class="meta muted-strong">Chile y Argentina</p>
+      </div>
+    </nav>
+  </div>
 
 <main id="contenido">
 
@@ -353,6 +372,31 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}}
 (function(){var nav=document.querySelector('.nav');if(!nav)return;var t=false;
 function upd(){nav.classList.toggle('is-scrolled',scrollY>8);t=false;}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
+</script>
+<script>
+/* Menú móvil: panel a pantalla completa; se cierra con un enlace, Esc o «Cerrar». */
+(function(){var btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');if(!btn||!menu)return;
+var lbl=btn.querySelector('.menu-btn__l'),root=document.documentElement;
+function focusables(){return [btn].concat([].slice.call(menu.querySelectorAll('a')));}
+function setOpen(o,restore){if(o)menu.style.top=document.querySelector('.nav__in').getBoundingClientRect().bottom+'px';btn.setAttribute('aria-expanded',o);lbl.textContent=o?'Cerrar':'Menú';menu.hidden=!o;root.classList.toggle('menu-open',o);
+  if(o){menu.querySelector('a').focus({preventScroll:true});}else if(restore)btn.focus();}
+btn.addEventListener('click',function(){setOpen(btn.getAttribute('aria-expanded')!=='true',true);});
+menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false,false);});
+document.addEventListener('keydown',function(e){if(btn.getAttribute('aria-expanded')!=='true')return;
+  if(e.key==='Escape'){setOpen(false,true);return;}
+  if(e.key==='Tab'){var f=focusables(),i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+matchMedia('(min-width:1101px)').addEventListener('change',function(m){if(m.matches)setOpen(false,false);});
+})();
+/* Sección activa: marca en rojo el enlace de la sección que se está leyendo (menú de escritorio y móvil). */
+(function(){if(!('IntersectionObserver' in window))return;
+var links=[].slice.call(document.querySelectorAll('.nav__links a,.menu__links a')),ids=[],vis={};
+links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(ids.indexOf(id)<0)ids.push(id);});
+function mark(){var cur=null;ids.forEach(function(id){if(vis[id]&&!cur)cur=id;});
+  links.forEach(function(a){if(cur&&a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting;});mark();},{rootMargin:'-45% 0px -50% 0px'});
+ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
 </script>
 </body>
 </html>
