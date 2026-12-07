@@ -98,7 +98,7 @@ ul,ol{padding:0;list-style:none}
 .cols--3{grid-template-columns:repeat(3,1fr)}
 .cols--4{grid-template-columns:repeat(4,1fr);gap:32px}
 .wide-gap{gap:96px}
-.ruled>li{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:14px}
+.ruled>li{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:14px;align-content:start}
 .list{display:grid;gap:0;margin-top:28px}
 .list>li{padding-block:20px 0;gap:8px}
 .list>li+li{margin-top:20px}
