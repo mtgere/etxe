@@ -74,7 +74,8 @@ ul,ol{padding:0;list-style:none}
 .hero__txt{display:grid;gap:32px}
 .hero__doc{display:grid;gap:22px;justify-items:center}
 .doc{position:relative;width:360px;max-width:100%;transform:rotate(-2deg);box-shadow:0 10px 28px rgba(22,21,19,.18)}
-.doc .hand{position:absolute;right:-28px;bottom:78px;margin:0;transform:rotate(-7deg);transform-origin:right;text-shadow:0 1px 0 rgba(240,238,233,.6)}
+.hand--note{display:flex;align-items:flex-start;gap:6px;justify-self:start;margin:-4px 0 -6px 6px;transform:rotate(-4deg);transform-origin:left}
+.hand--note svg{width:38px;height:38px;flex:none;transform:translateY(-14px)}
 .hero__doc figcaption{max-width:360px}
 .hero__doc img{width:100%;height:auto}
 .hero__doc .photo{border-radius:0}
@@ -212,7 +213,7 @@ ul,ol{padding:0;list-style:none}
   .foot__top,.foot__bottom{flex-direction:column;align-items:flex-start}
   .hand{font-size:32px}
   .doc{width:84%}
-  .doc .hand{right:-18px;font-size:28px}
+  .hand--note{font-size:28px}.hand--note svg{width:30px;height:30px;transform:translateY(-10px)}
   .hero{overflow-x:clip}
   .sticky-wa{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(0,0,0,.12);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
   .sticky-wa.is-on{transform:none;visibility:visible;transition:transform .25s ease}
