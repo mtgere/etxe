@@ -129,10 +129,6 @@ ul,ol{padding:0;list-style:none}
 .link:hover{color:var(--acc)}
 
 /* Nómina */
-.nomina{display:grid;gap:12px;justify-items:start}
-.nomina__docs{width:min(620px,100%);display:grid;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
-.nomina__a{transform:rotate(1.4deg)}
-.nomina__b{transform:rotate(-.7deg);margin-top:6px}
 
 /* Paquetes */
 .packs{gap:24px;align-items:stretch;padding-top:18px}
@@ -259,3 +255,13 @@ html.menu-open .nav{background:var(--paper);box-shadow:none;border-bottom-color:
   .brand .seal{width:32px;height:32px}
   .nav__end .btn--sm{padding:12px 16px}
 }
+
+/* Caso Merkén & Paprika: retrato y nómina del Mercy */
+.comp{position:relative;aspect-ratio:10/7;background:var(--paper-2);overflow:hidden}
+.case .comp img{aspect-ratio:auto;object-fit:fill}
+.case .comp .comp__retrato{position:absolute;left:5%;top:6%;height:88%;width:auto;transform:rotate(-1.5deg);filter:drop-shadow(0 10px 14px rgba(22,21,19,.3))}
+.comp__docs{position:absolute;right:5%;top:50%;width:54%;display:grid;gap:14px;transform:translateY(-50%);filter:drop-shadow(0 8px 14px rgba(22,21,19,.22))}
+.case .comp__docs img{width:100%;height:auto}
+.comp__docs img:first-child{transform:rotate(1.2deg)}
+.comp__docs img:last-child{transform:rotate(-.8deg)}
+@media (max-width:720px){.comp__docs{width:62%;right:4%;gap:10px}}
