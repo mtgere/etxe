@@ -268,3 +268,6 @@ html.menu-open .nav{background:var(--paper);box-shadow:none;border-bottom-color:
 .comp__note{position:absolute;right:9%;bottom:47%;display:flex;align-items:flex-end;gap:2px;font:400 30px/1 "Caveat",cursive;color:var(--acc);transform:rotate(-6deg)}
 .comp__note svg{width:46px;height:46px;transform:translateY(34px)}
 @media (max-width:720px){.comp__docs{width:58%;right:3%;bottom:8%}.comp__note{font-size:22px;bottom:46%;right:6%}.comp__note svg{width:32px;height:32px;transform:translateY(24px)}}
+
+.pay-note{max-width:900px;margin-top:-40px}
+@media (max-width:720px){.pay-note{margin-top:-24px}}
