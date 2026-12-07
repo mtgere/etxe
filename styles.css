@@ -90,8 +90,9 @@ ul,ol{padding:0;list-style:none}
 /* Secciones */
 .sec{padding-block:var(--sec);display:grid;gap:64px}
 .alt{background:var(--paper-2)}
-.head{display:grid;gap:20px;max-width:1000px}
-.head .body-l{max-width:760px}
+.head{display:grid;gap:20px}
+.head .d-l{max-width:1200px;text-wrap:balance}
+.head .body-l{max-width:920px;text-wrap:pretty}
 .cols{display:grid;gap:48px}
 .cols--2{grid-template-columns:repeat(2,1fr)}
 .cols--3{grid-template-columns:repeat(3,1fr)}
