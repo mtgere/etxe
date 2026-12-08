@@ -291,3 +291,17 @@ html.menu-open .nav{background:var(--paper);box-shadow:none;border-bottom-color:
 @keyframes ticker{to{transform:translateX(-50%)}}
 @media (max-width:720px){.ticker{padding-block:16px}.ticker__seq{font-size:28px;gap:20px;padding-right:20px}.ticker__seq img{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.ticker__track{animation:none}}
+
+/* Folios de archivo junto a cada etiqueta de sección */
+.folio{color:var(--muted);margin-right:.9em}
+.folio::after{content:"·";margin-left:.9em}
+.dark .folio{color:var(--on-dark-muted)}
+
+/* Notas a mano: escritura y trazo de la flecha (solo con JS y sin movimiento reducido) */
+.js .draw:not(.is-drawn){clip-path:inset(-20% 100% -20% 0)}
+.js .draw{transition:clip-path 1.1s cubic-bezier(.55,0,.35,1)}
+.js .draw.is-drawn{clip-path:inset(-20% -10% -20% -10%)}
+.js .draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease 1s}
+.js .draw.is-drawn path{stroke-dashoffset:0}
+.js .hand--note.draw path{transition-delay:.15s}
+@media (prefers-reduced-motion:reduce){.js .draw,.js .draw path{transition:none;clip-path:none;stroke-dashoffset:0}}
