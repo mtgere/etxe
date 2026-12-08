@@ -282,11 +282,11 @@ html.menu-open .nav{background:var(--paper);box-shadow:none;border-bottom-color:
 #cuotas{scroll-margin-top:120px}
 @media (max-width:720px){.pack-extras{grid-template-columns:1fr;gap:28px;margin-top:0}}
 
-/* Banda en movimiento: lugares y archivos de los casos */
-.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--paper);padding-block:22px}
+/* Banda en movimiento: servicios */
+.ticker{overflow:hidden;background:var(--ink);padding-block:24px}
 .ticker__track{display:flex;width:max-content;animation:ticker 60s linear infinite}
 .ticker:hover .ticker__track{animation-play-state:paused}
-.ticker__seq{display:flex;align-items:center;gap:28px;padding-right:28px;font:300 italic 40px/1.1 var(--serif);letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+.ticker__seq{display:flex;align-items:center;gap:28px;padding-right:28px;font:300 italic 40px/1.1 var(--serif);letter-spacing:-.01em;white-space:nowrap;color:var(--paper)}
 .ticker__seq img{width:26px;height:26px;flex:none}
 @keyframes ticker{to{transform:translateX(-50%)}}
 @media (max-width:720px){.ticker{padding-block:16px}.ticker__seq{font-size:28px;gap:20px;padding-right:20px}.ticker__seq img{width:20px;height:20px}}
