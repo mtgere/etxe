@@ -305,3 +305,25 @@ html.menu-open .nav{background:var(--paper);box-shadow:none;border-bottom-color:
 .js .draw.is-drawn path{stroke-dashoffset:0}
 .js .hand--note.draw path{transition-delay:.15s}
 @media (prefers-reduced-motion:reduce){.js .draw,.js .draw path{transition:none;clip-path:none;stroke-dashoffset:0}}
+
+/* Qué recibe tu familia */
+.receive{margin-top:72px;border-top:1px solid var(--ink);padding-top:28px;display:grid;gap:24px}
+.receive__list{display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+.receive__list li{display:grid;gap:6px;align-content:start;color:var(--muted-strong);font-size:16px;line-height:1.5}
+.receive__list strong{font:400 24px/1.15 var(--serif);color:var(--ink)}
+@media (max-width:1100px){.receive__list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.receive{margin-top:48px}.receive__list{grid-template-columns:1fr;gap:0}.receive__list li{border-bottom:1px solid var(--line);padding:16px 0}}
+
+/* Casos: resultado publicado */
+.result{display:grid;gap:12px;margin-top:8px;text-decoration:none;color:inherit}
+.result__shots{position:relative;display:block;padding:0 16% 7% 0}
+.case .result__desk{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 24px -14px rgba(22,21,19,.35);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.case .result__mob{position:absolute;right:0;bottom:0;width:23%;aspect-ratio:750/1340;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:14px;box-shadow:0 12px 24px -10px rgba(22,21,19,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.result:hover .result__desk{transform:translateY(-3px)}.result:hover .result__mob{transform:translateY(-6px)}}
+.result:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
+
+/* Contacto: tres pasos */
+.cta-steps{display:grid;gap:12px;margin:4px 0 8px;max-width:620px}
+.cta-steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:baseline;color:var(--paper);font-size:18px;line-height:1.45}
+.cta-steps span{font:500 14px/1 var(--mono);color:var(--acc-dark)}
+@media (prefers-reduced-motion:reduce){.result__desk,.result__mob{transition:none}}
